@@ -1,0 +1,154 @@
+/* The creamy-CRT chassis of the TypeScript original, carried over: warm putty
+   panels, machined keys, recessed glass, mono spec labels. Every colour is
+   written once here. */
+
+:root {
+  --putty:   #E7DFD1;
+  --panel:   #F4EFE6;
+  --glass:   #FBF8F2;
+  --ink:     #2B2722;
+  --ink-2:   #5A5349;
+  --ink-3:   #8A8276;
+  --rule:    #D6CFC2;
+  --amber:   #C8761B;
+  --sage:    #5F7A61;
+}
+
+body {
+  background: var(--putty);
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.chassis { max-width: 1680px; margin: 14px auto; padding: 0 14px; }
+
+.topbar {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 10px 16px; margin-bottom: 12px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
+}
+.brand { font-size: 20px; letter-spacing: 0.04em; font-weight: 600; }
+.brand-sub { color: var(--ink-3); font-size: 12.5px; }
+.chip {
+  margin-left: auto; font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px;
+  background: var(--glass);
+}
+
+.layout { display: grid; grid-template-columns: 250px minmax(0,1fr) 330px; gap: 12px; }
+
+.sidebar, .main, .rail {
+  background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 10px; padding: 12px 14px;
+}
+
+.rail-head {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px; letter-spacing: 0.16em; color: var(--ink-3);
+  border-bottom: 1px solid var(--rule); padding-bottom: 4px;
+  margin: 14px 0 8px;
+}
+.sidebar .rail-head:first-child, .rail .rail-head:first-child { margin-top: 0; }
+
+/* ----------------------------------------------------------------- course */
+.chapter { margin-bottom: 12px; }
+.chapter-title {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-2); margin-bottom: 5px;
+}
+.lesson {
+  padding: 5px 8px; border-left: 2px solid transparent; border-radius: 4px;
+  margin-bottom: 2px;
+}
+.lesson a { color: var(--ink); text-decoration: none; font-size: 13.5px; }
+.lesson a:hover { color: var(--amber); }
+.lesson-on { border-left-color: var(--amber); background: var(--glass); }
+.lesson-on a { color: var(--amber); font-weight: 600; }
+.lesson-q { color: var(--ink-3); font-size: 11.5px; margin-top: 2px; line-height: 1.35; }
+.tick {
+  float: right; font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 9px; color: var(--sage); letter-spacing: 0.1em;
+}
+
+/* ------------------------------------------------------------------- main */
+.lesson-head h2 { font-size: 21px; margin: 2px 0 4px; font-weight: 600; }
+.question { color: var(--amber); font-size: 13px; margin-bottom: 6px; }
+.blurb { color: var(--ink-2); font-size: 12.8px; line-height: 1.5; max-width: 78ch; }
+.complexity {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px; color: var(--ink-3); margin: 6px 0 10px;
+  letter-spacing: 0.04em;
+}
+.glass {
+  background: var(--glass); border: 1px solid var(--rule);
+  border-radius: 8px; padding: 6px;
+  box-shadow: inset 0 1px 6px rgba(43, 39, 34, 0.07);
+}
+.caption {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px; color: var(--ink-2); line-height: 1.5;
+  margin: 9px 2px 4px; min-height: 34px;
+}
+
+/* -------------------------------------------------------------- transport */
+.transport { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.scrub { flex: 1 1 auto; }
+.scrub .form-group, .speed .form-group { margin-bottom: 0; }
+.key {
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+  color: var(--ink); font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px; letter-spacing: 0.08em; padding: 7px 13px;
+  box-shadow: 0 1.5px 0 var(--rule);
+}
+.key:hover { border-color: var(--amber); color: var(--amber); }
+.key-play { min-width: 76px; color: var(--amber); }
+.hint {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px; color: var(--ink-3); margin-top: 7px; letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------------------------- rail */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.stat {
+  background: var(--glass); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 5px 8px;
+}
+.stat-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 9.5px; letter-spacing: 0.1em; color: var(--ink-3);
+}
+.stat-value {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 14px; color: var(--ink);
+}
+.code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.8px; }
+.code-line {
+  display: flex; gap: 8px; padding: 2px 5px; border-radius: 3px;
+  color: var(--ink-2); line-height: 1.45;
+}
+.code-n { color: var(--rule); }
+.code-on { background: rgba(200, 118, 27, 0.13); color: var(--ink); }
+.code-on .code-n { color: var(--amber); }
+.code-t { white-space: pre-wrap; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--ink-2); }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+.trace-wrap { font-size: 11px; }
+.trace-wrap table.dataTable { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; }
+.trace-wrap table.dataTable tbody tr.selected { background: rgba(200, 118, 27, 0.18) !important; color: var(--ink); }
+.source-note { font-size: 11px; color: var(--ink-3); line-height: 1.45; }
+
+/* Shiny control chrome, toned down to match the chassis */
+.form-group label.control-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px; letter-spacing: 0.08em; color: var(--ink-3);
+  text-transform: uppercase;
+}
+.irs--shiny .irs-bar, .irs--shiny .irs-single, .irs--shiny .irs-handle > i:first-child { background: var(--amber); }
+.irs--shiny .irs-single { color: #fff; }
+.irs--shiny .irs-line { background: var(--rule); }
+.shiny-input-container { margin-bottom: 9px; }

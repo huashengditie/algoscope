@@ -1,0 +1,37 @@
+Package: algoscope
+Title: An Instrument for Biostatistical Algorithms on Elderly Cohorts
+Version: 0.1.0
+Authors@R:
+    person("Baoyi", "Huang", email = "262806095+huashengditie@users.noreply.github.com", role = c("aut", "cre"))
+Description: Step through the iterative algorithms of biostatistics and
+    epidemiology one update at a time, on public-health cohorts of older
+    adults. An algorithm runs once and emits a flat trace of steps; every
+    rendered frame is a pure function of the input and the steps consumed so
+    far, so play, pause, rewind and scrub follow from the data model rather
+    than from animation code. Lessons cover the EM algorithm, iteratively
+    reweighted least squares, Lloyd's k-means, the Kaplan-Meier product-limit
+    sweep, random-walk Metropolis-Hastings, and a stochastic SEIR process on a
+    care-home contact network. Demonstration data are the National Health and
+    Nutrition Examination Survey 2011-2012 participants aged 60 and over and
+    the Mayo Clinic free light chain cohort aged 65 and over. The design is
+    reworked in R from the author's own earlier TypeScript project
+    '3d-algo-simulator'; no code is shared between them.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.1)
+Imports:
+    stats,
+    utils,
+    grDevices,
+    graphics,
+    ggplot2 (>= 3.4.0),
+    survival
+Suggests:
+    shiny (>= 1.7.0),
+    bslib,
+    DT,
+    NHANES,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.2
