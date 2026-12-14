@@ -13,7 +13,7 @@ over instead of random arrays.
 
 ---
 
-## The core idea — *instrument, don't animate*
+## Core Idea: Instrument, Don't Animate
 
 The algorithm runs **once** and emits a flat list of steps (a **trace**). A
 frame is then a pure function of `(prepared data, steps[1..k])` — which is what
@@ -29,7 +29,7 @@ controls --> prepare() --> data --> trace() --> steps --> frame_at() --> frame -
 
 A step is a **delta**, not a snapshot. It carries three separable things:
 
-| field   | meaning                                                      | lives for |
+| Field   | Meaning                                                      | Lifetime |
 |---------|--------------------------------------------------------------|-----------|
 | `patch` | persistent state: parameters, assignments, compartments       | until overwritten |
 | `mark`  | transient highlight: the edge being traversed, the proposal   | that step only |
@@ -38,7 +38,7 @@ A step is a **delta**, not a snapshot. It carries three separable things:
 That distinction is the whole reason scrubbing backwards and stepping backwards
 can never disagree — and it is asserted directly in `tests/testthat/test-engine.R`.
 
-## What changed from the TypeScript original, and why
+## Changes from the TypeScript Original
 
 | | `3d-algo-simulator` (TypeScript) | `algoscope` (R) |
 |---|---|---|
@@ -59,7 +59,7 @@ fixed view shapes, because six statistical lessons need more shapes than two —
 but `render_stage()` is still the only function in the package that knows
 ggplot2 exists, and no lesson can draw anything the renderer does not define.
 
-## Provenance and prior work
+## Provenance and Prior Work
 
 Stated explicitly, because this package is submitted as academic work and the
 two repositories sit under different account names.
@@ -87,7 +87,7 @@ two repositories sit under different account names.
   shiny, survival, DT and NHANES — and the two public cohorts credited under
   *Data provenance* below. None of their code is vendored here.
 
-## The course
+## Lessons
 
 | # | Lesson | Public-health question | Checked against |
 |---|--------|------------------------|-----------------|
@@ -103,7 +103,7 @@ legend and input controls; the interface reads all of that from the catalog, so
 adding a lesson puts it in the sidebar, the transport, the rail and the test
 suite at once.
 
-## Data provenance
+## Data Provenance
 
 **NHANES 2011–2012, participants aged 60+** (`cohort_nhanes()`, n = 924; 839
 complete on the analysis variables). Read from the CRAN **NHANES** package, so
@@ -134,10 +134,7 @@ number produced by the SEIR lesson describes a real facility. Latent period 3
 days, infectious period 7 days, and the vaccine effect are illustrative
 parameters, not estimates.
 
-## Honest notes
-
-These are in the README rather than buried, because they are the sort of thing
-a reader should not have to discover by reading the source.
+## Limitations
 
 - **EM converges slowly here, and the lesson says so.** Two heavily overlapping
   components leave the likelihood almost flat along a ridge; EM's convergence
@@ -154,7 +151,7 @@ a reader should not have to discover by reading the source.
   confounding, applies survey weights, or corrects for multiplicity, and
   cluster labels are groupings rather than diagnoses.
 
-## Project layout
+## Project Layout
 
 ```
 R/
@@ -170,7 +167,7 @@ inst/app/       Shiny interface: sidebar, stage, telemetry rail, transport
 tests/testthat/ the correctness-critical layer
 ```
 
-## Install and run
+## Installation and Usage
 
 ```r
 # from the directory containing the package
