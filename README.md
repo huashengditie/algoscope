@@ -1,4 +1,4 @@
-# algoscope
+# Algoscope
 
 **Step through the iterative algorithms of biostatistics and epidemiology, one
 update at a time, on public-health cohorts of older adults.**
